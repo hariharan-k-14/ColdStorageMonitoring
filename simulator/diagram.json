@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "author": "SIH 2026 Cold Storage Monitoring Project Team",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-esp32-devkit-v1",
+      "id": "esp",
+      "top": 28.8,
+      "left": -9.6,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht",
+      "top": -150.9,
+      "left": -120.0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_green",
+      "top": -90.0,
+      "left": 160.0,
+      "attrs": {
+        "color": "green"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_red",
+      "top": -160.0,
+      "left": 160.0,
+      "attrs": {
+        "color": "red"
+      }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "buzzer",
+      "top": 120.0,
+      "left": 160.0,
+      "attrs": {
+        "volume": "0.1"
+      }
+    },
+    {
+      "type": "wokwi-slide-switch",
+      "id": "door_switch",
+      "top": 80.0,
+      "left": -150.0,
+      "attrs": {}
+    }
+  ],
+  "connections": [
+    [ "esp:3V3", "dht:VCC", "red", [ "v0" ] ],
+    [ "esp:GND.1", "dht:GND", "black", [ "v0" ] ],
+    [ "esp:D15", "dht:SDA", "blue", [ "v0" ] ],
+    [ "esp:GND.2", "led_green:C", "black", [ "v0" ] ],
+    [ "esp:D2", "led_green:A", "green", [ "v0" ] ],
+    [ "esp:GND.2", "led_red:C", "black", [ "v0" ] ],
+    [ "esp:D4", "led_red:A", "red", [ "v0" ] ],
+    [ "esp:GND.2", "buzzer:2", "black", [ "v0" ] ],
+    [ "esp:D5", "buzzer:1", "orange", [ "v0" ] ],
+    [ "esp:GND.1", "door_switch:1", "black", [ "v0" ] ],
+    [ "esp:D18", "door_switch:2", "blue", [ "v0" ] ]
+  ],
+  "dependencies": {}
+}
